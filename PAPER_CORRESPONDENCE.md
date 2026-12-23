@@ -1,6 +1,6 @@
 # Correspondence with the paper
 
-This table maps the paper's definitions and results to Lean declarations and source modules. Entries are grouped by mathematical content rather than section numbers.
+This table maps the paper's definitions and results to Lean declarations and source modules. Within each table, entries generally follow the order in which they appear in the paper. Figure 6 and appendix references follow the full version.
 They identify the main declaration for each result; rule-specific proof steps are reached through those declarations.
 
 Unless otherwise indicated, declaration names omit the namespace prefix `Strictness`. The type `Usage` is defined at the root namespace, and its operations have names such as `Usage.add` and `Usage.scale`. Nested namespace prefixes, such as `RawInference.CoreBoundary`, are shown explicitly.
@@ -15,7 +15,7 @@ Unless otherwise indicated, declaration names omit the namespace prefix `Strictn
 | Section 2.2 | Finite value observation $M\Downarrow v$ | `Steps M v.toTerm` | [SmallStep.lean](Strictness/Operational/SmallStep.lean), [BigStep.lean](Strictness/Operational/BigStep.lean) |
 | Section 2.2 | Infinite reduction $M\Uparrow$ | `InfiniteSteps` | [SmallStep.lean](Strictness/Operational/SmallStep.lean) |
 | Section 4.1 | Error observation $M\Downarrow_{\mathrm{err}}$ | `∃ E, Steps M (EvalCtx.plug E .err)` | [SmallStep.lean](Strictness/Operational/SmallStep.lean) |
-| Appendix C, introductory definitions | $\mathrm{Demand}_x$, $\mathrm{ErrorFocus}$, $\mathrm{Terminal}$ | `EvalCtx.Demanded`, `ErrorFocused`, `SmallStepTerminal` | [SmallStep.lean](Strictness/Operational/SmallStep.lean), [Observations.lean](Strictness/Operational/Observations.lean), [Progress.lean](Strictness/Operational/Progress.lean) |
+| Appendix B, introductory definitions | $\mathrm{Demand}_x$, $\mathrm{ErrorFocus}$, $\mathrm{Terminal}$ | `EvalCtx.Demanded`, `ErrorFocused`, `SmallStepTerminal` | [SmallStep.lean](Strictness/Operational/SmallStep.lean), [Observations.lean](Strictness/Operational/Observations.lean), [Progress.lean](Strictness/Operational/Progress.lean) |
 | Section 3 | Attributes $\{?,S,L,\top\}$ and operations $\le,+,\sqcap,\sqcup,*$ | `Usage`, `Usage.Le`, `Usage.add`, `Usage.meet`, `Usage.join`, `Usage.scale` | [Usage.lean](Strictness/Language/Usage.lean) |
 | Sections 3, 4.1 | Annotated types, erasure $\lfloor\tau\rfloor$, and outer reannotation $\sigma^u$ | `Ty`, `SimpleTy`, `Ty.erase`, `Ty.reannotate` | [Type.lean](Strictness/Language/Type.lean) |
 | Section 3 | Type and context operations $+, *, \sqcap$ and $\mathrm{Lazy}$; type raising $\rho \uparrow S$ | `Ty.scale`, `Ty.plus`, `Ty.cap`, `Ty.IsLazy`, `Ty.raiseStrict`, `Env.scale`, `Env.plus`, `Env.cap`, `Env.IsLazy` | [Type.lean](Strictness/Language/Type.lean), [Environment.lean](Strictness/Language/Environment.lean) |
@@ -29,7 +29,7 @@ Unless otherwise indicated, declaration names omit the namespace prefix `Strictn
 | Section 4.1; Figure 5 | Type interpretations $V(\tau)$ and $D(\tau)$ | `SmallStep.V`, `SmallStep.D` | [SmallStep.lean](Strictness/Semantics/SmallStep.lean) |
 | Section 4.1 | Closing-substitution conditions $\eta\models_V\Gamma$, $\eta\models_D\Gamma$ | `Valid Γ η`, `Valid Γ η ∧ SatisfiesD Γ η` (respectively; see notes) | [SemanticEnvironment.lean](Strictness/Semantics/SemanticEnvironment.lean) |
 | Section 4.2; Lemma 4.5 | Finite unfoldings $M_n$, starting at $\mu z.z$ | `Term.sourceFixApprox` | [Representation.lean](Strictness/Compatibility/Omega/Representation.lean) |
-| Appendix C, introductory definitions | Finite-observation equivalence $M\simeq_A N$ | `SemEq` (via operational correspondence; see notes) | [SemanticEquivalence.lean](Strictness/Semantics/SemanticEquivalence.lean) |
+| Appendix B, introductory definitions | Finite-observation equivalence $M\simeq_A N$ | `SemEq` (via operational correspondence; see notes) | [SemanticEquivalence.lean](Strictness/Semantics/SemanticEquivalence.lean) |
 
 ## Main results
 
@@ -53,16 +53,16 @@ Unless otherwise indicated, declaration names omit the namespace prefix `Strictn
 
 | Paper reference | Statement | Lean declarations | Module |
 |---|---|---|---|
-| Lemma C.1 | Context transport ($D$ clauses combine `valid_*` and `satisfiesD_*`; see notes) | `valid_of_env_subtype`, `satisfiesD_of_env_subtype`, `valid_plus_split_of_semantic`, `satisfiesD_plus_split_of_semantic`, `valid_cap_split`, `satisfiesD_cap_split` | [EnvironmentLemmas.lean](Strictness/Semantics/EnvironmentLemmas.lean), [SemanticPlusEnv.lean](Strictness/Semantics/SemanticPlusEnv.lean), [SemanticCap.lean](Strictness/Semantics/SemanticCap.lean) |
-| Lemma C.2 | Raising $\rho\uparrow S$ and recursive contexts | `V_raiseStrict`, `valid_of_fix_context`, `fix_context_eq_of_not_strict` | [FixTypeOperations.lean](Strictness/Semantics/FixTypeOperations.lean), [FixEnvironment.lean](Strictness/Semantics/FixEnvironment.lean) |
-| Lemma C.3 | Projection | `V_proj_left`, `V_proj_right`, `D_proj_left`, `D_proj_right` | [SemanticPairProjection.lean](Strictness/Semantics/SemanticPairProjection.lean) |
-| Lemma C.4 | Erasure and closing substitution | `typing_erasure`, `Term.hasType_apply`, `Valid.simpleValid_erased` | [Typing.lean](Strictness/Language/Typing.lean), [SimpleSubstitution.lean](Strictness/Language/SimpleSubstitution.lean), [SemanticSubstitution.lean](Strictness/Semantics/SemanticSubstitution.lean) |
-| Lemma C.5 | Semantic compatibility under $\simeq_A$ | `semantic_equiv_VD`, `semEq_beta`, `semEq_let` | [SemanticEquivalence.lean](Strictness/Semantics/SemanticEquivalence.lean) |
-| Lemma C.6 | Semantic test terms: $\Omega$, $\sigma^S$, $\sigma^L$, $\sigma^\top$ | `omega_mem_D_reannotate_strict`, `V_reannotate_lazy_eq_allTerms`, `V_reannotate_top_eq_allTerms`, `D_reannotate_top_eq_allTerms` | [SemanticLemmas.lean](Strictness/Semantics/SemanticLemmas.lean) |
-| Lemma C.7 | Reduction preserved by closing substitution | `steps_apply_closed` | [SmallStepSubstitution.lean](Strictness/Operational/SmallStepSubstitution.lean) |
-| Lemma C.7 | Finite-observation consequences (via operational correspondence; see notes) | `steps_eval`, `steps_evalErr`, `steps_demanded_err_evalErr`, `steps_int_eval_of_closed_images`, `steps_errorFocused_evalErr_of_closed_images` | [OperationalBase.lean](Strictness/Compatibility/OperationalBase.lean), [Observations.lean](Strictness/Operational/Observations.lean) |
-| Lemma C.8 | Open simple-type preservation and progress | `steps_hasType_open`, `typed_progress_open`, `typed_open_int_terminal_forms`, `demanded_smallStep_terminal` | [Preservation.lean](Strictness/Operational/Preservation.lean), [Progress.lean](Strictness/Operational/Progress.lean) |
-| Lemma C.9 | Infinite reduction from persistent progress | `infiniteSteps_of_reachable_can_step`, `goodDivergingInt_infiniteSteps` | [Properties.lean](Strictness/Operational/Properties.lean) |
+| Lemma B.1 | Context transport ($D$ clauses combine `valid_*` and `satisfiesD_*`; see notes) | `valid_of_env_subtype`, `satisfiesD_of_env_subtype`, `valid_plus_split_of_semantic`, `satisfiesD_plus_split_of_semantic`, `valid_cap_split`, `satisfiesD_cap_split` | [EnvironmentLemmas.lean](Strictness/Semantics/EnvironmentLemmas.lean), [SemanticPlusEnv.lean](Strictness/Semantics/SemanticPlusEnv.lean), [SemanticCap.lean](Strictness/Semantics/SemanticCap.lean) |
+| Lemma B.2 | Raising $\rho\uparrow S$ and recursive contexts | `V_raiseStrict`, `valid_of_fix_context`, `fix_context_eq_of_not_strict` | [FixTypeOperations.lean](Strictness/Semantics/FixTypeOperations.lean), [FixEnvironment.lean](Strictness/Semantics/FixEnvironment.lean) |
+| Lemma B.3 | Projection | `V_proj_left`, `V_proj_right`, `D_proj_left`, `D_proj_right` | [SemanticPairProjection.lean](Strictness/Semantics/SemanticPairProjection.lean) |
+| Lemma B.4 | Erasure and closing substitution | `typing_erasure`, `Term.hasType_apply`, `Valid.simpleValid_erased` | [Typing.lean](Strictness/Language/Typing.lean), [SimpleSubstitution.lean](Strictness/Language/SimpleSubstitution.lean), [SemanticSubstitution.lean](Strictness/Semantics/SemanticSubstitution.lean) |
+| Lemma B.5 | Semantic compatibility under $\simeq_A$ | `semantic_equiv_VD`, `semEq_beta`, `semEq_let` | [SemanticEquivalence.lean](Strictness/Semantics/SemanticEquivalence.lean) |
+| Lemma B.6 | Semantic test terms: $\Omega$, $\sigma^S$, $\sigma^L$, $\sigma^\top$ | `omega_mem_D_reannotate_strict`, `V_reannotate_lazy_eq_allTerms`, `V_reannotate_top_eq_allTerms`, `D_reannotate_top_eq_allTerms` | [SemanticLemmas.lean](Strictness/Semantics/SemanticLemmas.lean) |
+| Lemma B.7 | Reduction preserved by closing substitution | `steps_apply_closed` | [SmallStepSubstitution.lean](Strictness/Operational/SmallStepSubstitution.lean) |
+| Lemma B.7 | Finite-observation consequences (via operational correspondence; see notes) | `steps_eval`, `steps_evalErr`, `steps_demanded_err_evalErr`, `steps_int_eval_of_closed_images`, `steps_errorFocused_evalErr_of_closed_images` | [OperationalBase.lean](Strictness/Compatibility/OperationalBase.lean), [Observations.lean](Strictness/Operational/Observations.lean) |
+| Lemma B.8 | Open simple-type preservation and progress | `steps_hasType_open`, `typed_progress_open`, `typed_open_int_terminal_forms`, `demanded_smallStep_terminal` | [Preservation.lean](Strictness/Operational/Preservation.lean), [Progress.lean](Strictness/Operational/Progress.lean) |
+| Lemma B.9 | Infinite reduction from persistent progress | `infiniteSteps_of_reachable_can_step`, `goodDivergingInt_infiniteSteps` | [Properties.lean](Strictness/Operational/Properties.lean) |
 
 ## Supporting Lean results
 
